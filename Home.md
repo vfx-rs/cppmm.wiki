@@ -32,7 +32,7 @@ public:
 ```
 
 ### Our first binding file
-In order to start binding this to C, we first need to create AST, and to do that we need to create a binding file to feed to `astgen`. We'll call that file c-hello.cpp and start our binding file in it. The final binding file for each step of the tutorial is in `tutorials/xxx/bind`, but we're working through, let's just create it in the current (build) directory
+In order to start binding this to C, we first need to create AST, and to do that we need to create a binding file to feed to `astgen`. We'll call that file c-hello.cpp and start our binding file in it. The final binding file for each step of the tutorial is in `tutorials/xxx/bind`, but as we're working through, let's just create it in the current (build) directory
 ```c++
 // file: c-hello.cpp
 #include <hello.hpp>
@@ -70,7 +70,7 @@ Next we have `using BoundType = ::hello::Hello;`. What does this line do? It tel
 ### Generating AST
 Let's try running `astgen` on this binding file and see what we get:
 ```bash
-> ./astgen/astgen c-hello -v 1 -o 01_simple_class/ast -- -I../tutorials/01_simple_class/include
+./astgen/astgen c-hello.cpp -v 1 -o 01_simple_class/ast -- -I../tutorials/01_simple_class/include
 ``` 
 Note the format of the arguments here. The positional arguments to `astgen` are a list of binding files, or a directory containing binding files (where everything with a `.cpp` extension will be considered a binding file). The `-v 1` flag sets verbosity to 1 (warnings). The `-o` flag tells `astgen` where we want to write the output JSON files to. Then we have the double dash which marks the start of arguments to be passed to libclang, which is just the header include paths we need to find the library.
 
