@@ -265,7 +265,7 @@ int main(int argc, char** argv) {
 
 Compile and run it like so:
 ```bash
-gcc hello.c -o hello -I.. -L. -lbmm_binding
+gcc hello.c -o hello -I.. -L. -lmm_binding
 env LD_LIBRARY_PATH=. ./hello
 ```
 And you should see:
