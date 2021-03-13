@@ -245,4 +245,33 @@ Now that we've got our AST generated, we can use `asttoc` to generate a C wrappe
 ```
 The positional argument here is the directory containing the AST JSON files we just created, and the `-o` flag specifies where we want to output the resulting C project to.
 
+This will generate the directory `01_simple_class/c` containing a complete C project. So let's build it:
+```bash
+cd 01_simple_class/c
+mkdir build && cd build
+cmake ..
+make
+```
+This should build a shared library `libmm_binding.so`. Let's test it! Create the following C file in the current directory:
+```c
+/* file: hello.c */
+#include <c-hello_.h>
+
+int main(int argc, char** argv) {
+    hello_Hello h;
+    hello_Hello_hello(&h);
+}
+```
+
+Compile and run it like so:
+```bash
+gcc hello.c -o hello -I.. -L. -lbmm_binding
+env LD_LIBRARY_PATH=. ./hello
+```
+And you should see:
+```bash
+Hello, world!
+```
+It works!
+
 
