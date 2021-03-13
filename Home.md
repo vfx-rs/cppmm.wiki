@@ -142,7 +142,7 @@ struct Hello {
 
 } // namespace cppmm_bind
 ```
-Now if we run the `astgen` again we don't get any warnings and our generated AST has the method in it:
+Now if we run the `astgen` again it should work:
 ```bash
  process_binding.cpp:1555 [warning] Method hello::Hello::hello() -> void const[[user_provided, ]] is present in the library but not declared in the binding
  process_binding.cpp:1564 [warning] Method cppmm_bind::hello::Hello::hello() -> void[[user_provided, ]] is declared in the binding but not present in the library
