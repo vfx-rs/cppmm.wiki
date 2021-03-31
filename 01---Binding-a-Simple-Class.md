@@ -1,4 +1,4 @@
-## Our target "library"
+# Our target "library"
 What's the simplest possible C++ class we can bind to get started? Perhaps something like this:
 ```c++
 // file: tutorial/01_simple_class/include/hello.hpp
@@ -53,7 +53,7 @@ Inside `cppmm_bind::hello` we're declaring a struct called `Hello`. Why a struct
 Next we have `using BoundType = ::hello::Hello;`. What does this line do? It tells `astgen` that this struct in the binding file (`cppmm::hello::Hello`) is declaring what we want to bind from the library type `::hello::Hello`.
 > As an experiment, try removing the BoundType line from the binding file - we get an error and no json output is generated, because `astgen` doesn't know what you're trying to bind.
 
-## Generating AST
+# Generating AST
 Let's try running `astgen` on this binding file and see what we get:
 ```bash
 ./astgen/astgen c-hello.cpp -v 1 -o 01_simple_class/ast -- -I../tutorials/01_simple_class/include
@@ -224,7 +224,7 @@ As you can see the JSON AST gets *very* verbose, so we won't be examining it muc
 
 One thing you might be wondering is, if we "connect" our binding struct declaration to the library type using the `BoundType=` alias, does it matter what the binding struct is called? The answer is no! It could be called anything you like - try changing it and see that whatever you call it, the output JSON is the same. The binding struct is just a device to "hook into" the library type. This is an important concept to understand early: the binding struct is just a way to associate a list of method signiatures with a library type. It is *not* a "reflection" of the library type itself. This will become very important when we get to methods that take an instance of the parent class as arguments.
 
-## Our first C library
+# Our first C library
 Now that we've got our AST generated, we can use `asttoc` to generate a C wrapper for our target library:
 ```bash
 ./asttoc/asttoc 01_simple_class/ast -o 01_simple_class/c
