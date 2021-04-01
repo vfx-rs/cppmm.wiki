@@ -134,7 +134,7 @@ and then binding again gives us:
 ```c
 // TODO: this doesn't work currently!
 ```
-The second issue is that we've hardcoded the full versioned namespace into the binding. If we want to use the same binding files for new versions of the target library we'd have to update all the instances of `Mymath_1_1` to `Mymath_1_2` or whatever, potentially in many places. We can work around this by declaring a namespace alias in the `cppmm_bind::Mymath` namespace like so:
+The second issue is that we've hardcoded the full versioned namespace into the binding. If we want to use the same binding files for new versions of the target library we'd have to update all the instances of `Mymath_1_1` to `Mymath_1_2` or whatever, potentially in many places. We can work around this by using `MYMATH_INTERNAL_NAMESPACE` instead of `Mymath_1_1` and declaring a namespace alias in the `cppmm_bind::Mymath` namespace like so:
 
 ```c++
 #include <math.hpp>
