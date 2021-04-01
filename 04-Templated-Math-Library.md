@@ -23,7 +23,7 @@ template <typename T> struct Vec3 {
     // Copy constructor
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
 
-    float length() const { return sqrt(x * x + y * y + z * z); }
+    T length() const { return sqrt(x * x + y * y + z * z); }
 };
 
 } // namespace MYMATH_INTERNAL_NAMESPACE
