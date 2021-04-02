@@ -8,7 +8,7 @@ To help out with that, there's `genbind` and its companion wrapper script, `genb
 # `genbind.py` Options
 Running `genbind.py -h` gives you the documentation
 
-```bash
+```sh
 Usage:
     genbind.py <header-path>... [--namespace <ns>] [--namespace-internal <nsi>] [--namespace-public <nsp>] [-v <verbosity>] [--clang-arg <arg>...] [--output-path <path>] [--format]
 
