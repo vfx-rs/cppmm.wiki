@@ -3,7 +3,7 @@ if you've been following along with our examples so far, you're probably thinkin
 # Enter `genbind`
 To help out with that, there's `genbind` and its companion wrapper script, `genbind.py`. `genbind` works on single headers, while `genbind.py` can work on an entire header directory (recursively if necessary). You will almost always want to use `genbind.py`.
 
-**NOTE: for now, you must copy src/genbind.py to build/genbind/ in order for it to work**
+**NOTE: for now, you must copy `src/genbind.py` to `build/genbind/` in order for it to work**
 
 # `genbind.py` Options
 Running `genbind.py -h` gives you the documentation
