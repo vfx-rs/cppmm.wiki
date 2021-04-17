@@ -86,6 +86,8 @@ void hello__Hello_hello_2(
 #endif
 ```
 
+> If you're wondering what those #defines and typedefs that look redundant are there for, that will be explained in tutorial 04. SPOILER: they're there to allow us to provide nice public names for all functions and types, but we haven't set that up yet.
+
 # Customizing the Method Names
 Fortunately, `astgen` lets us add attributes to the binding file to tweak the generated binding in a number of ways, including renaming methods. This is done with standard clang/gcc attributes, and they're wrapped up in macros to make them easier to use. 
 
