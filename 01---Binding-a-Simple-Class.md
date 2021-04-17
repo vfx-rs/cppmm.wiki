@@ -56,9 +56,9 @@ Next we have `using BoundType = ::hello::Hello;`. What does this line do? It tel
 # Generating AST
 Let's try running `astgen` on this binding file and see what we get:
 ```bash
-./astgen/astgen c-hello.cpp -v 1 -o 01_simple_class/ast -- -I../tutorials/01_simple_class/include
+./astgen/astgen c-hello.cpp -v 1 -o 01_simple_class/ast -u -- -I../tutorials/01_simple_class/include
 ``` 
-Note the format of the arguments here. The positional arguments to `astgen` are a list of binding files, or a directory containing binding files (where everything with a `.cpp` extension will be considered a binding file). The `-v 1` flag sets verbosity to 1 (warnings). The `-o` flag tells `astgen` where we want to write the output JSON files to. Then we have the double dash which marks the start of arguments to be passed to libclang, which is just the header include paths we need to find the library.
+Note the format of the arguments here. The positional arguments to `astgen` are a list of binding files, or a directory containing binding files (where everything with a `.cpp` extension will be considered a binding file). The `-v 1` flag sets verbosity to 1 (warnings). The `-o` flag tells `astgen` where we want to write the output JSON files to. `-u` tells `astgen` to log a warning whenever there's a mismatch between our binding and the target library. Then we have the double dash which marks the start of arguments to be passed to libclang, which is just the header include paths we need to find the library.
 
 This command should generate the file `01_simple_class/ast/c-hello.json`:
 ```json
