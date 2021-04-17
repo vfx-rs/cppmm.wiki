@@ -225,39 +225,70 @@ As you can see the JSON AST gets *very* verbose, so we won't be examining it muc
 One thing you might be wondering is, if we "connect" our binding struct declaration to the library type using the `BoundType=` alias, does it matter what the binding struct is called? The answer is no! It could be called anything you like - try changing it and see that whatever you call it, the output JSON is the same. The binding struct is just a device to "hook into" the library type. This is an important concept to understand early: the binding struct is just a way to associate a list of method signiatures with a library type. It is *not* a "reflection" of the library type itself. This will become very important when we get to methods that take an instance of the parent class as arguments.
 
 # Our first C library
-Now that we've got our AST generated, we can use `asttoc` to generate a C wrapper for our target library:
+Now that we've got our AST generated, we can use `asttoc` to generate a C and Rust wrapper for our target library:
 ```bash
-./asttoc/asttoc 01_simple_class/ast -o 01_simple_class/c
+./asttoc/asttoc 01_simple_class/ast -o 01_simple_class -p simple_class
 ```
-The positional argument here is the directory containing the AST JSON files we just created, and the `-o` flag specifies where we want to output the resulting C project to.
+The positional argument here is the directory containing the AST JSON files we just created, the `-o` flag specifies where we want to output the resulting C project to, and the '-p' flag gives our project a name. `asttoc` will generate complete CMake and Rust projects under our specified output directory called project-c and project-sys, respectively.
 
-This will generate the directory `01_simple_class/c` containing a complete C project. So let's build it:
+This will generate the directory `01_simple_class/simple_class-c` containing a complete C project. So let's build it:
 ```bash
-cd 01_simple_class/c
+cd 01_simple_class/simple_class-c
 mkdir build && cd build
 cmake ..
 make
 ```
-This should build a shared library `libmm_binding.so`. Let's test it! Create the following C file in the current directory:
+This should build a shared library `libsimple_class-c.so`. Let's test it! Create the following C file in the current directory:
 ```c
 /* file: hello.c */
-#include <c-hello_.h>
+#include <c-hello.h>
 
 int main(int argc, char** argv) {
-    hello_Hello h;
+    hello_Hello_t h;
     hello_Hello_hello(&h);
 }
 ```
 
 Compile and run it like so:
 ```bash
-gcc hello.c -o hello -I.. -L. -lmm_binding
+gcc hello.c -o hello -I.. -L. -lsimple_class-c
 env LD_LIBRARY_PATH=. ./hello
 ```
 And you should see:
 ```bash
 Hello, world!
 ```
-It works!
+It works! Now let's try our Rust binding!
 
+`asttoc` will automatically create a dummy `src/test.rs` in the crate, so just open that up and replace the contents with:
+```rust
+use crate::*;
+
+#[test]
+fn it_works() {
+    let h = hello_Hello_t::default();
+    unsafe { hello_Hello_hello(&h) };
+}
+```
+
+Now run `cargo test` and you should see the output
+```bash
+    Finished test [unoptimized + debuginfo] target(s) in 0.51s
+     Running target/debug/deps/simple_class-0312dbbee9ac8691
+
+running 1 test
+Hello, world!
+test test::it_works ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests simple_class
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+```
+
+Magic.
 

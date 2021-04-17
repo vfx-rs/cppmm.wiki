@@ -55,7 +55,7 @@ template <typename T> struct Vec3 {
     Vec3(const Mymath::Vec3<T>& v) CPPMM_RENAME(copy);
 
     T length() const;
-};
+} CPPMM_VALUETYPE;
 
 } // namespace MYMATH_INTERNAL_NAMESPACE
 
@@ -125,7 +125,7 @@ template <typename T> struct Vec3 {
     Vec3(const Mymath::Vec3<T>& v) CPPMM_RENAME(copy);
 
     T length() const;
-};
+} CPPMM_VALUETYPE;
 
 template class Vec3<float>; // instantiate binding for float
 template class Vec3<int>;   // instantiate binding for int
@@ -145,7 +145,7 @@ template class Mymath::Vec3<int>;   // instantiate library Vec3 for int
 And if we run astgen and asttoc on it:
 ```bash
 ./astgen/astgen 04_templates/bind/c-math.cpp -v 1 -o 04_templates/ast -- -I./04_templates/include
-./asttoc/asttoc 04_templates/ast -o 04_templates/c
+./asttoc/asttoc 04_templates/ast -o 04_templates -p math
 ```
 
 Then we get the following C API where we can see all methods have been generate with the correct types for each struct instantiation
@@ -156,66 +156,62 @@ Then we get the following C API where we can see all methods have been generate 
 extern "C" {
 #endif
 
+typedef struct Mymath_1_1__Vec3_float__t_s {
+    float x;
+    float y;
+    float z;
+} __attribute__((aligned(4))) Mymath_1_1__Vec3_float__t;
+typedef Mymath_1_1__Vec3_float__t Mymath_V3f_t;
 
-typedef struct Mymath_1_1_V3f_s {
-    char data[12];
-} __attribute__((aligned(4))) Mymath_1_1_V3f;
+typedef struct Mymath_1_1__Vec3_int__t_s {
+    int x;
+    int y;
+    int z;
+} __attribute__((aligned(4))) Mymath_1_1__Vec3_int__t;
+typedef Mymath_1_1__Vec3_int__t Mymath_V3i_t;
 
-typedef struct Mymath_1_1_V3i_s {
-    char data[12];
-} __attribute__((aligned(4))) Mymath_1_1_V3i;
+void Mymath_1_1__Vec3_float__default(Mymath_V3f_t* this_);
 
+#define Mymath_V3f_default Mymath_1_1__Vec3_float__default
 
-void Mymath_1_1_V3f_default(
-    Mymath_1_1_V3f * this_);
+void Mymath_1_1__Vec3_float__new(Mymath_V3f_t* this_, float x, float y,
+                                 float z);
 
+#define Mymath_V3f_new Mymath_1_1__Vec3_float__new
 
-void Mymath_1_1_V3f_new(
-    Mymath_1_1_V3f * this_
-    , float x
-    , float y
-    , float z);
+void Mymath_1_1__Vec3_float__from_scalar(Mymath_V3f_t* this_, float v);
 
+#define Mymath_V3f_from_scalar Mymath_1_1__Vec3_float__from_scalar
 
-void Mymath_1_1_V3f_from_scalar(
-    Mymath_1_1_V3f * this_
-    , float v);
+void Mymath_1_1__Vec3_float__copy(Mymath_V3f_t* this_, Mymath_V3f_t const* v);
 
+#define Mymath_V3f_copy Mymath_1_1__Vec3_float__copy
 
-void Mymath_1_1_V3f_copy(
-    Mymath_1_1_V3f * this_
-    , Mymath_1_1_V3f const * v);
+float Mymath_1_1__Vec3_float__length(Mymath_V3f_t const* this_);
 
+#define Mymath_V3f_length Mymath_1_1__Vec3_float__length
 
-float Mymath_1_1_V3f_length(
-    Mymath_1_1_V3f const * this_);
+void Mymath_1_1__Vec3_int__default(Mymath_V3i_t* this_);
 
-void Mymath_1_1_V3i_default(
-    Mymath_1_1_V3i * this_);
+#define Mymath_V3i_default Mymath_1_1__Vec3_int__default
 
+void Mymath_1_1__Vec3_int__new(Mymath_V3i_t* this_, int x, int y, int z);
 
-void Mymath_1_1_V3i_new(
-    Mymath_1_1_V3i * this_
-    , int x
-    , int y
-    , int z);
+#define Mymath_V3i_new Mymath_1_1__Vec3_int__new
 
+void Mymath_1_1__Vec3_int__from_scalar(Mymath_V3i_t* this_, int v);
 
-void Mymath_1_1_V3i_from_scalar(
-    Mymath_1_1_V3i * this_
-    , int v);
+#define Mymath_V3i_from_scalar Mymath_1_1__Vec3_int__from_scalar
 
+void Mymath_1_1__Vec3_int__copy(Mymath_V3i_t* this_, Mymath_V3i_t const* v);
 
-void Mymath_1_1_V3i_copy(
-    Mymath_1_1_V3i * this_
-    , Mymath_1_1_V3i const * v);
+#define Mymath_V3i_copy Mymath_1_1__Vec3_int__copy
 
+int Mymath_1_1__Vec3_int__length(Mymath_V3i_t const* this_);
 
-float Mymath_1_1_V3i_length(
-    Mymath_1_1_V3i const * this_);
+#define Mymath_V3i_length Mymath_1_1__Vec3_int__length
 
 #ifdef __cplusplus
 }
 #endif
-
 ```

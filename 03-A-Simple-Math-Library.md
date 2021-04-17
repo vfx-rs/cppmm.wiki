@@ -73,42 +73,46 @@ Remember that to bind the copy constructor we specify the *target type* not the 
 extern "C" {
 #endif
 
-
-typedef struct Mymath_1_1_Vec3_s {
+typedef struct Mymath_1_1__Vec3_t_s {
     char data[12];
-} __attribute__((aligned(4))) Mymath_1_1_Vec3;
+} __attribute__((aligned(4))) Mymath_1_1__Vec3_t;
+typedef Mymath_1_1__Vec3_t Mymath_1_1_Vec3_t;
 
+void Mymath_1_1__Vec3_default(
+    Mymath_1_1_Vec3_t * this_);
 
+#define Mymath_1_1_Vec3_default Mymath_1_1__Vec3_default
 
-void Mymath_1_1_Vec3_default(
-    Mymath_1_1_Vec3 * this_);
-
-
-void Mymath_1_1_Vec3_new(
-    Mymath_1_1_Vec3 * this_
+void Mymath_1_1__Vec3_new(
+    Mymath_1_1_Vec3_t * this_
     , float x
     , float y
     , float z);
 
+#define Mymath_1_1_Vec3_new Mymath_1_1__Vec3_new
 
-void Mymath_1_1_Vec3_from_f32(
-    Mymath_1_1_Vec3 * this_
+void Mymath_1_1__Vec3_from_f32(
+    Mymath_1_1_Vec3_t * this_
     , float v);
 
+#define Mymath_1_1_Vec3_from_f32 Mymath_1_1__Vec3_from_f32
 
-void Mymath_1_1_Vec3_copy(
-    Mymath_1_1_Vec3 * this_
-    , Mymath_1_1_Vec3 const * v);
+void Mymath_1_1__Vec3_copy(
+    Mymath_1_1_Vec3_t * this_
+    , Mymath_1_1_Vec3_t const * v);
 
+#define Mymath_1_1_Vec3_copy Mymath_1_1__Vec3_copy
 
-float Mymath_1_1_Vec3_length(
-    Mymath_1_1_Vec3 const * this_);
+float Mymath_1_1__Vec3_length(
+    Mymath_1_1_Vec3_t const * this_);
+
+#define Mymath_1_1_Vec3_length Mymath_1_1__Vec3_length
 
 #ifdef __cplusplus
 }
 #endif
-
 ```
+
 There's a couple of things worth thinking about in here. The first is the struct definition:
 ```c
 typedef struct Mymath_1_1_Vec3_s {
@@ -132,11 +136,48 @@ struct Vec3 {
 ```
 and then binding again gives us:
 ```c
-// TODO: this doesn't work currently!
+#pragma once
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef struct Mymath_1_1__Vec3_t_s {
+    float x;
+    float y;
+    float z;
+} __attribute__((aligned(4))) Mymath_1_1__Vec3_t;
+typedef Mymath_1_1__Vec3_t Mymath_1_1_Vec3_t;
+
+void Mymath_1_1__Vec3_default(Mymath_1_1_Vec3_t* this_);
+
+#define Mymath_1_1_Vec3_default Mymath_1_1__Vec3_default
+
+void Mymath_1_1__Vec3_new(Mymath_1_1_Vec3_t* this_, float x, float y, float z);
+
+#define Mymath_1_1_Vec3_new Mymath_1_1__Vec3_new
+
+void Mymath_1_1__Vec3_from_f32(Mymath_1_1_Vec3_t* this_, float v);
+
+#define Mymath_1_1_Vec3_from_f32 Mymath_1_1__Vec3_from_f32
+
+void Mymath_1_1__Vec3_copy(Mymath_1_1_Vec3_t* this_,
+                           Mymath_1_1_Vec3_t const* v);
+
+#define Mymath_1_1_Vec3_copy Mymath_1_1__Vec3_copy
+
+float Mymath_1_1__Vec3_length(Mymath_1_1_Vec3_t const* this_);
+
+#ifdef __cplusplus
+}
+#endif
 ```
+Now we can see (and poke at) the individual fields as we'd expect.
+
 The second issue is that we've hardcoded the full versioned namespace into the binding. If we want to use the same binding files for new versions of the target library we'd have to update all the instances of `Mymath_1_1` to `Mymath_1_2` or whatever, potentially in many places. We can work around this by using `MYMATH_INTERNAL_NAMESPACE` instead of `Mymath_1_1` and declaring a namespace alias in the `cppmm_bind::Mymath` namespace like so:
 
 ```c++
+
 #include <math.hpp>
 
 #include <cppmm_bind.hpp>
@@ -156,11 +197,84 @@ struct Vec3 {
     Vec3(const Mymath::Vec3& v);
 
     float length() const;
-};
+} CPPMM_VALUETYPE;
 
 } // namespace MYMATH_INTERNAL_NAMESPACE
 
 } // namespace cppmm_bind
 
 ```
-And we can reuse binding files across library versions without worrying about the namespace versioning.
+
+Which give us:
+```c
+#pragma once
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+
+typedef struct Mymath_1_1__Vec3_t_s {
+    float x;
+    float y;
+    float z;
+} __attribute__((aligned(4))) Mymath_1_1__Vec3_t;
+typedef Mymath_1_1__Vec3_t Mymath_Vec3_t;
+
+
+void Mymath_1_1__Vec3_Vec3(
+    Mymath_Vec3_t * this_);
+
+#define Mymath_Vec3_Vec3 Mymath_1_1__Vec3_Vec3
+
+
+void Mymath_1_1__Vec3_Vec3_1(
+    Mymath_Vec3_t * this_
+    , float x
+    , float y
+    , float z);
+
+#define Mymath_Vec3_Vec3_1 Mymath_1_1__Vec3_Vec3_1
+
+
+void Mymath_1_1__Vec3_Vec3_2(
+    Mymath_Vec3_t * this_
+    , float v);
+
+#define Mymath_Vec3_Vec3_2 Mymath_1_1__Vec3_Vec3_2
+
+
+void Mymath_1_1__Vec3_Vec3_3(
+    Mymath_Vec3_t * this_
+    , Mymath_Vec3_t const * v);
+
+#define Mymath_Vec3_Vec3_3 Mymath_1_1__Vec3_Vec3_3
+
+
+float Mymath_1_1__Vec3_length(
+    Mymath_Vec3_t const * this_);
+
+#define Mymath_Vec3_length Mymath_1_1__Vec3_length
+
+
+#ifdef __cplusplus
+}
+#endif
+```
+
+If you were wondering what those `typedef`s and `#define`s were doing there before, now it should be obvious - they give us a nice, version-agnostic way of calling the API. It's C's version of namespaces, essentially.
+
+In Rust all the symbols are just re-exported from their submodules with into the crate root with their nice names:
+
+```rust
+pub mod c_math;
+pub use c_math::Mymath_1_1__Vec3_t as Mymath_Vec3_t;
+
+pub use c_math::Mymath_1_1__Vec3_Vec3 as Mymath_Vec3_Vec3;
+pub use c_math::Mymath_1_1__Vec3_Vec3_1 as Mymath_Vec3_Vec3_1;
+pub use c_math::Mymath_1_1__Vec3_Vec3_2 as Mymath_Vec3_Vec3_2;
+pub use c_math::Mymath_1_1__Vec3_Vec3_3 as Mymath_Vec3_Vec3_3;
+pub use c_math::Mymath_1_1__Vec3_length as Mymath_Vec3_length;
+```
+
+In this way, users of the generated C and Rust APIs doesn't have to update when changing library version, while still being protected from potential symbol clashing.

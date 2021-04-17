@@ -45,41 +45,45 @@ struct Hello {
 ```
 and we'll save this as `02_customizing_methods/bind/c-hello.cpp`.
 
-If we now generate the AST and the C binding:
+If we now generate the AST and the bindings:
 ```bash
 ./astgen/astgen 02_customizing_methods/bind/c-hello.cpp -v 1 -o 02_customizing_methods/ast -- -I../tutorial/02_customizing_methods/include
-./asttoc/asttoc 02_customizing_methods/ast -o 02_customizing_methods/c
+./asttoc/asttoc 02_customizing_methods/ast -o 02_customizing_methods -p customizing_methods
 ```
-and inspect the resulting header, `02_customizing_methods/c/c-hello_.h`, we can see that `asttoc` has renamed the methods for us to avoid name collisions. The names aren't exactly helpful though:
+and inspect the resulting C header, `02_customizing_methods/customizing_methods-c/c-hello.h`, we can see that `asttoc` has renamed the methods for us to avoid name collisions. The names aren't exactly helpful though:
 ```c
 #pragma once
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct hello_Hello_s {
+
+typedef struct hello__Hello_t_s {
     char data[1];
-} __attribute__((aligned(1))) hello_Hello;
+} __attribute__((aligned(1))) hello__Hello_t;
+typedef hello__Hello_t hello_Hello_t;
 
-
-void hello_Hello_hello(
-    hello_Hello const * this_
+void hello__Hello_hello(
+    hello_Hello_t const * this_
     , char const * msg);
 
+#define hello_Hello_hello hello__Hello_hello
 
-void hello_Hello_hello_1(
-    hello_Hello const * this_
+void hello__Hello_hello_1(
+    hello_Hello_t const * this_
     , int const msg);
 
+#define hello_Hello_hello_1 hello__Hello_hello_1
 
-void hello_Hello_hello_2(
-    hello_Hello const * this_
+void hello__Hello_hello_2(
+    hello_Hello_t const * this_
     , float const msg);
+
+#define hello_Hello_hello_2 hello__Hello_hello_2
 
 #ifdef __cplusplus
 }
 #endif
-
 ```
 
 # Customizing the Method Names
@@ -107,7 +111,7 @@ struct Hello {
 } // namespace cppmm_bind
 
 ```
-and re-running the ast and c generation as above gives us
+and re-running the ast and binding generation as above gives us
 ```c
 #pragma once
 
@@ -115,29 +119,32 @@ and re-running the ast and c generation as above gives us
 extern "C" {
 #endif
 
-
-typedef struct hello_Hello_s {
+typedef struct hello__Hello_t_s {
     char data[1];
-} __attribute__((aligned(1))) hello_Hello;
+} __attribute__((aligned(1))) hello__Hello_t;
+typedef hello__Hello_t hello_Hello_t;
 
-
-
-void hello_Hello_hello_string(
-    hello_Hello const * this_
+void hello__Hello_hello_string(
+    hello_Hello_t const * this_
     , char const * msg);
 
+#define hello_Hello_hello_string hello__Hello_hello_string
 
-void hello_Hello_hello_int(
-    hello_Hello const * this_
+void hello__Hello_hello_int(
+    hello_Hello_t const * this_
     , int const msg);
 
+#define hello_Hello_hello_int hello__Hello_hello_int
 
-void hello_Hello_hello_float(
-    hello_Hello const * this_
+void hello__Hello_hello_float(
+    hello_Hello_t const * this_
     , float const msg);
+
+#define hello_Hello_hello_float hello__Hello_hello_float
 
 #ifdef __cplusplus
 }
 #endif
-
 ```
+
+Much better!
